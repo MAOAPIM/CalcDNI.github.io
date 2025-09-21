@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador_de_DNI</title>
+      <link rel="stylesheet" href="./css/hojaestilos.css">
+</head>
+
+<body>
+    <header><h1>Bienvenido a la calculadora de la 1° letra del DNI</h1></header>
+    <article><h2>Conteste lo que aparece de forma emergente arriba</h2>
+    <h3>Recarge la pagina o refresquela para volver a calcular el numero</h3>
+    </article>
+    <footer>
+        <P>&copy; 2025 Ortiz Avila Miguel ANGEL || P.I.M (Propiedad Intelectual de Miguel Ortiz)</P>
+    </footer>
+
+     <script>
+        const calcular = (param) => {
+            if (isNaN(param)) {
+                alert("Esto no es un Numero")
+                calcular(param);
+            } else {
+                if (param < 0 || param > 99999999) {
+                    return "";
+                } else {
+                    const letras = ['T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E', 'T'];
+                    const resto = param % 23;
+                    alert()
+                    const letra = letras[resto];
+                    return letra;
+                }
+            }
+        }
+
+        let seguir = true;
+        while (seguir) {
+            const n = prompt("Introduce el numero del DNI para obtener la letra correspondiente");
+            const letra = calcular(n);
+            alert(letra)
+            seguir = confirm("¿Quieres seguir haceindo este proceso")
+        }
+        alert("El proceso FINALIZO")
+
+    </script>
+</body>
+
+</html>
